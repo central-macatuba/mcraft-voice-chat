@@ -160,3 +160,7 @@ When `mcraftvoice.use` is revoked or the player quits, the plugin immediately in
 ## Operations
 
 Use one backend credential per Paper server, keep LiveKit API credentials only in the backend secret store, restrict administrative capability to required rooms, and test token issuance, mute, unmute, reconnect, and restart against a non-production room before deployment.
+
+### Environment mode (recommended for Central Macatuba-operated backends)
+
+This is an operational recommendation, not a contract requirement; third-party backends may use their own configuration. A backend operated by Central Macatuba should follow the house environment pattern: `CM_ENV` selects `prod` (default when absent) or `dev`, and any other value fails startup explicitly instead of silently falling back. In `dev`, `CM_DEV_ALLOWED_HOSTS` is required and lists exact allowed inbound hostnames (comma-separated, no scheme, port, or wildcard); requests with any other `Host` are rejected with `403`, except the health check. `CM_DEV_ALLOWED_HOSTS` is ignored in `prod`. Development mode only adds sanitized diagnostic logs (prefixed `[voice-backend:dev]`): never log query strings, request bodies, `Authorization` headers, JWTs, LiveKit credentials, or player data beyond what the security requirements above already allow. Development mode must never relax authentication, admission control, moderation ordering, or token validation.

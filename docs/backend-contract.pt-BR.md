@@ -160,3 +160,7 @@ Quando `mcraftvoice.use` é revogada ou o jogador sai do servidor, o plugin inva
 ## Operação
 
 Use uma credencial de backend por servidor Paper, mantenha as credenciais da API LiveKit somente no armazenamento seguro do backend, restrinja os privilégios administrativos às salas necessárias e teste emissão de tokens, mute, unmute, reconexão e reinicialização em uma sala não produtiva.
+
+### Modo de ambiente (recomendado para backends operados pela Central Macatuba)
+
+Isto é uma recomendação operacional, não um requisito do contrato; backends de terceiros podem usar a própria configuração. Um backend operado pela Central Macatuba deve seguir o padrão de ambiente da casa: `CM_ENV` seleciona `prod` (padrão quando ausente) ou `dev`, e qualquer outro valor falha a inicialização explicitamente em vez de cair silenciosamente em um padrão. Em `dev`, `CM_DEV_ALLOWED_HOSTS` é obrigatória e lista os hostnames exatos permitidos na entrada (separados por vírgula, sem esquema, porta ou curinga); requisições com qualquer outro `Host` são rejeitadas com `403`, exceto o health check. `CM_DEV_ALLOWED_HOSTS` é ignorada em `prod`. O modo de desenvolvimento só adiciona logs de diagnóstico sanitizados (prefixo `[voice-backend:dev]`): nunca registre query strings, corpos de requisição, cabeçalhos `Authorization`, JWTs, credenciais do LiveKit ou dados de jogador além do que os requisitos de segurança acima já permitem. O modo de desenvolvimento nunca deve relaxar autenticação, controle de admissão, ordenação de moderação ou validação de tokens.
