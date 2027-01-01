@@ -16,7 +16,7 @@ Este documento define o contrato servidor-a-servidor normativo e independente de
 
 ## Mapeamento de rotas HTTP
 
-Ao utilizar o backend de `centralmacatuba/mcraft`, configure as URLs completas:
+Ao utilizar o backend de `central-macatuba/mcraft`, configure as URLs completas:
 
 | Configuração do plugin | Rota do backend |
 | --- | --- |
