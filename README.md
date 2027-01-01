@@ -1,8 +1,8 @@
 # Mcraft: Voice Chat
 
-[![CI](https://github.com/centralmacatuba/mcraft-voice-chat/actions/workflows/ci.yml/badge.svg?branch=principal)](https://github.com/centralmacatuba/mcraft-voice-chat/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/centralmacatuba/mcraft-voice-chat?include_prereleases&label=release)](https://github.com/centralmacatuba/mcraft-voice-chat/releases)
-[![License: MIT](https://img.shields.io/github/license/centralmacatuba/mcraft-voice-chat)](LICENSE)
+[![CI](https://github.com/central-macatuba/mcraft-voice-chat/actions/workflows/ci.yml/badge.svg?branch=principal)](https://github.com/central-macatuba/mcraft-voice-chat/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/central-macatuba/mcraft-voice-chat?include_prereleases&label=release)](https://github.com/central-macatuba/mcraft-voice-chat/releases)
+[![License: MIT](https://img.shields.io/github/license/central-macatuba/mcraft-voice-chat)](LICENSE)
 [![Paper 1.21.11](https://img.shields.io/badge/Paper-1.21.11-blue)](https://papermc.io)
 [![Java 21](https://img.shields.io/badge/Java-21-orange)](https://adoptium.net)
 
@@ -14,14 +14,14 @@ This is an independent project and is not affiliated with or endorsed by the Pre
 
 The plugin is intended for independent Minecraft servers. Server-specific infrastructure, credentials, room names, and moderation policies belong in each server installation, not in this repository.
 
-> **Project status:** Experimental pre-release (`0.1.0`). Real bidirectional WebRTC audio and complete proximity behavior (suppression outside `hearingRange` and RTP restoration on return) have been validated end to end on Paper 1.21.11 with the upstream Minecraft Web Client (`zardoy/minecraft-web-client` at `a781948`, `customChannels: true`) and self-hosted LiveKit v1.14.0; see the evidence recorded in [issue #7](https://github.com/centralmacatuba/mcraft-voice-chat/issues/7). This is not yet a production-approved release.
+> **Project status:** Experimental pre-release (`0.1.0`). Real bidirectional WebRTC audio and complete proximity behavior (suppression outside `hearingRange` and RTP restoration on return) have been validated end to end on Paper 1.21.11 with the upstream Minecraft Web Client (`zardoy/minecraft-web-client` at `a781948`, `customChannels: true`) and self-hosted LiveKit v1.14.0; see the evidence recorded in [issue #7](https://github.com/central-macatuba/mcraft-voice-chat/issues/7). This is not yet a production-approved release.
 
 ### Known limitations of the experimental pre-release
 
 - Not yet validated with live audio: mute/unmute on an active track, permission revocation and regrant with RTP restoration, reconnection with audio resumption, pending-token discard after disconnect or permission loss, a player without `mcraftvoice.use` in the integrated stack, and world isolation. LiveKit Cloud has not been tested; only self-hosted LiveKit v1.14.0 has.
 - The plugin alone is not usable: the operator must run a trusted backend implementing at least the token-issuance endpoint of the [backend contract](docs/backend-contract.md), plus a LiveKit deployment. The moderation and access-control integrations are optional: without the moderation endpoint, moderation commands are unavailable; without the access-control endpoint, remote participant revocation is not guaranteed. No hosted backend is provided by this repository.
 - Privacy: all voice participants share a single LiveKit room with `canSubscribe=true`. Proximity controls what the client subscribes to; it is not a privacy boundary against a modified client.
-- Performance: on the test VM, 50 concurrent voice sessions stayed at 19.2–19.7 TPS in the stationary scenarios, while the 50-player moving workload degraded to 17.8 TPS; no support claim is made for 100/200 sessions (see [issue #8](https://github.com/centralmacatuba/mcraft-voice-chat/issues/8)).
+- Performance: on the test VM, 50 concurrent voice sessions stayed at 19.2–19.7 TPS in the stationary scenarios, while the 50-player moving workload degraded to 17.8 TPS; no support claim is made for 100/200 sessions (see [issue #8](https://github.com/central-macatuba/mcraft-voice-chat/issues/8)).
 - `mcraftvoice.use` defaults to everyone (`default: true`); restrict it in your permissions setup if that is not intended.
 
 ## Architecture
@@ -53,7 +53,7 @@ Audio travels directly over WebRTC between the client and LiveKit. Minecraft plu
 - Server-side mute/unmute requests through a separate authenticated moderation endpoint.
 - Persisted mute UUIDs, restored after reconnects and server restarts.
 - Offline moderation for player identities already present in the server's offline-player cache.
-- A local per-player moderation queue with durable monotonic revisions, operation IDs, and a `state.yml` outbox that retries uncertain mute/unmute operations with the same revision and idempotency key, including after restart. The external backend must enforce atomic compare-and-set and reject stale revisions before this ordering guarantee is effective; see [issue #4](https://github.com/centralmacatuba/mcraft-voice-chat/issues/4).
+- A local per-player moderation queue with durable monotonic revisions, operation IDs, and a `state.yml` outbox that retries uncertain mute/unmute operations with the same revision and idempotency key, including after restart. The external backend must enforce atomic compare-and-set and reject stale revisions before this ordering guarantee is effective; see [issue #4](https://github.com/central-macatuba/mcraft-voice-chat/issues/4).
 - Same-world proximity calculation using a horizontal spatial grid, with exact 3D distance checks and changed-payload suppression.
 - Bounded proximity messages: at most the 128 nearest nearby identities per listener (with UUID tie-breaking), with payload-size checks and retry after failed encoding/delivery.
 - Rate-limited malformed-packet warnings and bounded token-provider response parsing.
