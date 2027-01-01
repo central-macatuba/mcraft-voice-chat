@@ -16,7 +16,7 @@ This document defines the normative, implementation-neutral server-to-server con
 
 ## HTTP route mapping
 
-When using the `centralmacatuba/mcraft` backend, configure the complete endpoint URLs as follows:
+When using the `central-macatuba/mcraft` backend, configure the complete endpoint URLs as follows:
 
 | Plugin setting | Backend route |
 | --- | --- |
