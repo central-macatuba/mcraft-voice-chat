@@ -4,7 +4,7 @@ main: io.qzz.centralmacatuba.mcraft.voicechat.McraftVoiceChatPlugin
 api-version: '1.21'
 author: Desenvolvedor EE (DevEE)
 description: Implements the Minecraft Web Client voice-chat protocol with LiveKit integration.
-website: https://github.com/centralmacatuba/mcraft-voice-chat
+website: https://github.com/central-macatuba/mcraft-voice-chat
 
 commands:
   mcraftvoice:
