@@ -4,6 +4,21 @@ Notable changes to Mcraft: Voice Chat are documented here.
 
 The format is based on Keep a Changelog and the project follows Semantic Versioning.
 
+## [0.1.1](https://github.com/central-macatuba/mcraft-voice-chat/compare/v0.1.0...v0.1.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* atualiza owner do GitHub para central-macatuba ([301618e](https://github.com/central-macatuba/mcraft-voice-chat/commit/301618e994dc73e97e16bddfc326b558a526e75d))
+* atualiza owner do GitHub para central-macatuba ([60445a2](https://github.com/central-macatuba/mcraft-voice-chat/commit/60445a219a6536d8a17e099e16965ce199160154))
+* atualiza owner do GitHub para central-macatuba ([8856a8b](https://github.com/central-macatuba/mcraft-voice-chat/commit/8856a8bc7b74b8d4db61d1c5ede61dc50d0e7825))
+* atualiza owner do GitHub para central-macatuba ([0228099](https://github.com/central-macatuba/mcraft-voice-chat/commit/02280994b8861fa6d678274f2bc34fd70cb0aa3d))
+* atualiza owner do GitHub para central-macatuba ([ec23a05](https://github.com/central-macatuba/mcraft-voice-chat/commit/ec23a05d78859f51f1a64a95e0055d0359743498))
+* **ci:** authenticate Hangar lookup and add Hangar-only recovery dispatch ([b8fe118](https://github.com/central-macatuba/mcraft-voice-chat/commit/b8fe118d2faec57c3673d411a97bb9d4a86daf39))
+* **ci:** disable Actions cache in publish workflow ([f752c06](https://github.com/central-macatuba/mcraft-voice-chat/commit/f752c06b16d3441c08807cc64cfaae7a35b8ed2f))
+* **ci:** ignore cache-mode key in actionlint ([3e013a4](https://github.com/central-macatuba/mcraft-voice-chat/commit/3e013a454e8ad87b7693686359d757395c98a135))
+* **ci:** trim Hangar token and surface authentication error ([36cefcb](https://github.com/central-macatuba/mcraft-voice-chat/commit/36cefcb6a5c38678ab84c1a6ebb5180c0535e9fb))
+
 ## 0.1.0 (2026-12-26)
 
 
