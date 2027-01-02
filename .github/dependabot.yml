@@ -15,7 +15,7 @@ updates:
       prefix: chore
       include: scope
     assignees:
-      - centralmacatuba
+      - centralmacatubaBOT
       - desenvolvedor-ee
       - desenvolvedoree-bot
     groups:
@@ -41,7 +41,7 @@ updates:
       prefix: chore
       include: scope
     assignees:
-      - centralmacatuba
+      - centralmacatubaBOT
       - desenvolvedor-ee
       - desenvolvedoree-bot
     groups:
